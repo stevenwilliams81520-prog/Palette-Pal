@@ -114,7 +114,7 @@ button.danger{color:var(--danger)}
 
 .stage{position:relative;width:100%;aspect-ratio:3/4;max-height:74vh;background:#20262c;border-radius:16px;
   overflow:hidden;touch-action:none;margin-top:14px}
-.stage video,.stage img.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage video,.stage img.still{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;max-width:none}
 .stage canvas.overlay{position:absolute;left:50%;top:50%;transform-origin:50% 50%;pointer-events:none;
   image-rendering:auto}
 .stage .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;
@@ -1167,7 +1167,7 @@ camBtn.addEventListener('click', async () => {
   if(stream){ stopCamera(); keepAwake(false); camBtn.textContent='Start camera'; prepareOverlay(); return; }
   try{
     await startCamera(traceVideo); traceStill.hidden=true; stageMsg.hidden=true;
-    camBtn.textContent='Stop camera'; keepAwake(true);
+    camBtn.textContent='Stop camera'; keepAwake(true); fitTrace(); setTimeout(fitTrace, 400);
   }catch(e){ stageMsg.hidden=false; stageMsg.textContent=CAM_FAIL; }
 });
 $('#stillBtn').addEventListener('click', () => $('#stillInput').click());
@@ -1207,6 +1207,18 @@ stage.addEventListener('wheel', e => {
   if(tr.locked){ const r=stage.getBoundingClientRect(); vzZoomAt(vz.s*Math.exp(-e.deltaY*0.0015), e.clientX-r.left, e.clientY-r.top); return; }
   tr.s *= Math.exp(-e.deltaY*0.0015); applyTr();
 }, {passive:false});
+/* fill the Trace view with the camera picture (sized by hand: iOS can ignore object-fit on video) */
+function fitCover(el, iw, ih){
+  const W = stage.clientWidth, H = stage.clientHeight;
+  if(!iw || !ih || !W || !H) return;
+  const sc = Math.max(W/iw, H/ih), w = iw*sc, h = ih*sc;
+  el.style.width = w+'px'; el.style.height = h+'px';
+  el.style.left = (W-w)/2+'px'; el.style.top = (H-h)/2+'px';
+}
+const fitTrace = () => { fitCover(traceVideo, traceVideo.videoWidth, traceVideo.videoHeight); fitCover(traceStill, traceStill.naturalWidth, traceStill.naturalHeight); };
+['loadedmetadata','resize','playing'].forEach(t => traceVideo.addEventListener(t, fitTrace));
+traceStill.addEventListener('load', fitTrace);
+window.addEventListener('resize', fitTrace);
 /* zoom the camera view and the locked lines together */
 const vz = {s:1, x:0, y:0}, traceView = $('#traceView');
 let vzTap = {t:0, x:0, y:0};
