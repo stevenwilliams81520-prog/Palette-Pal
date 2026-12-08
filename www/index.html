@@ -62,6 +62,7 @@ h2{font-size:1.35rem;font-weight:800;letter-spacing:-.015em;margin:26px 0 8px}
 .field{margin:14px 0}
 .field > label,.flabel{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px}
 input[type=range]{width:100%;accent-color:var(--accent)}
+.scale{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.85rem;margin-top:2px}
 input[type=text],input[type=number],select{-webkit-user-select:text;user-select:text;width:100%;padding:10px 12px;border-radius:10px;
   border:1px solid var(--line);background:var(--bg);min-height:44px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -201,11 +202,13 @@ nav.tabs button[aria-selected="true"] i{background:var(--accent)}
         <button type="button" data-v="fine" aria-pressed="false">Fine</button>
         <button type="button" data-v="extra" aria-pressed="false">Extra fine</button>
       </div>
-      <p class="hint" style="margin-top:8px">Fine and Extra fine keep small details like eyes, highlights and edges, but give you more, smaller areas to paint. For the most detail, use Extra fine with 25 or more colours and smoothing at 0.</p>
+      <p class="hint" style="margin-top:8px">How small an area can be. Bold gives big, easy shapes. Extra fine keeps tiny details like eyes and highlights, but gives you many more areas to paint.</p>
     </div>
     <div class="field">
-      <label for="smoothRange">Smoothing <output id="smoothOut">1</output></label>
-      <input type="range" id="smoothRange" min="0" max="3" value="1">
+      <label for="smoothRange">Edges <output id="smoothOut">Slightly soft</output></label>
+      <input type="range" id="smoothRange" min="0" max="3" value="1" aria-describedby="smoothHint">
+      <div class="scale" aria-hidden="true"><span>Sharp, more detail</span><span>Soft, less detail</span></div>
+      <p class="hint" id="smoothHint" style="margin-top:8px">Sharp keeps fine texture like fur, grass and wrinkles. Soft blends that texture away, so you get cleaner, simpler shapes. For the most detail, choose Extra fine, Sharp and 25 or more colours.</p>
     </div>
     <div class="row"><button class="primary" id="makeBtn" disabled>Make pattern</button><span id="status" role="status"></span></div>
   </div>
@@ -734,7 +737,9 @@ let srcImg = null, srcCanvas = null, pattern = null;
 const photoInput=$('#photoInput'), makeBtn=$('#makeBtn'), statusEl=$('#status');
 const kRange=$('#kRange'), smoothRange=$('#smoothRange');
 kRange.addEventListener('input', () => $('#kOut').textContent = kRange.value);
-smoothRange.addEventListener('input', () => $('#smoothOut').textContent = smoothRange.value);
+const SMOOTH_WORDS = ['Sharp', 'Slightly soft', 'Soft', 'Very soft'];
+const showSmooth = () => { $('#smoothOut').textContent = SMOOTH_WORDS[+smoothRange.value]; smoothRange.setAttribute('aria-valuetext', SMOOTH_WORDS[+smoothRange.value]); };
+smoothRange.addEventListener('input', showSmooth); showSmooth();
 let detail = 'medium';
 segment($('#detailSeg'), v => detail = v);
 
