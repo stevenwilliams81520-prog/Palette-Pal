@@ -26,10 +26,19 @@ workflows:
       - name: Create the iOS project
         script: |
           if [ ! -d ios ]; then npx cap add ios; fi
-      - name: iPhone only
+      - name: iPhone only, iOS 15 and later
         script: |
           PBX=ios/App/App.xcodeproj/project.pbxproj
           perl -pi -e 's/TARGETED_DEVICE_FAMILY = [^;]*;/TARGETED_DEVICE_FAMILY = 1;/g' "$PBX"
+          # Xcode 27 needs iOS 15.0 or later for the app and every pod
+          perl -pi -e 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+;/IPHONEOS_DEPLOYMENT_TARGET = 15.0;/g' "$PBX"
+          PODFILE=ios/App/Podfile
+          perl -pi -e "s/platform :ios, '[0-9.]+'/platform :ios, '15.0'/" "$PODFILE"
+          if ! grep -q "PALETTE_PAL_MIN_IOS" "$PODFILE"; then
+            perl -0pi -e "s/(post_install do \|installer\|\n)/\1  # PALETTE_PAL_MIN_IOS\n  installer.pods_project.targets.each do |t|\n    t.build_configurations.each do |c|\n      c.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'\n    end\n  end\n/" "$PODFILE"
+          fi
+          grep -n "platform :ios\|PALETTE_PAL_MIN_IOS\|IPHONEOS_DEPLOYMENT_TARGET" "$PODFILE"
+          grep -c "IPHONEOS_DEPLOYMENT_TARGET = 15.0;" "$PBX"
           # Let the CocoaPods copy scripts write files (newer Xcode blocks them otherwise)
           perl -pi -e 's/ENABLE_USER_SCRIPT_SANDBOXING = YES;/ENABLE_USER_SCRIPT_SANDBOXING = NO;/g' "$PBX"
           grep -n "TARGETED_DEVICE_FAMILY" "$PBX"
