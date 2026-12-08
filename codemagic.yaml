@@ -15,8 +15,8 @@ workflows:
         XCODE_SCHEME: App
         # The Apple ID number from App Store Connect > App Information
         APP_STORE_APPLE_ID: 6833206061
-        # Your AdMob App ID (AdMob > Apps > App settings). This is Google's TEST ID: replace it before release.
-        ADMOB_APP_ID: ca-app-pub-3940256099942544~1458002511
+        # Palette Pal's AdMob App ID (AdMob > Apps > App settings)
+        ADMOB_APP_ID: ca-app-pub-3118245182829166~9648739707
       node: 20
       xcode: latest
       cocoapods: default

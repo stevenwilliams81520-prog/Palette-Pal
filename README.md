@@ -11,6 +11,6 @@ Before the first build, fill in `YOUR_CODEMAGIC_API_KEY_NAME` and `APP_STORE_APP
 
 ## Ads and Remove ads
 
-- Banner ads come from Google AdMob through `@capacitor-community/admob`. The test IDs are in `codemagic.yaml` (`ADMOB_APP_ID`) and `www/index.html` (`ADS.bannerId`). Swap both for your real IDs before release.
+- Banner ads come from Google AdMob through `@capacitor-community/admob`. The AdMob App ID is in `codemagic.yaml` (`ADMOB_APP_ID`) and the banner ad unit ID is in `www/index.html` (`ADS.bannerId`).
 - The £1.99 Remove ads purchase uses `cordova-plugin-purchase`, product ID `com.stevenwilliams.palettepal.removeads`.
 - Store listing, privacy answers and setup steps: `APP_STORE_LISTING.md`.

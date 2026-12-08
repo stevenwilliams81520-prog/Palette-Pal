@@ -118,10 +118,8 @@ Already answered in the build (`ITSAppUsesNonExemptEncryption` is set to false),
 
 ## AdMob setup (before release)
 
-The app currently uses Google's **test** ads, so you can try it safely in TestFlight. Before you submit:
+The app's own AdMob IDs are already in the code (App ID in `codemagic.yaml`, banner ID in `www/index.html`). Still to do:
 
-1. Sign in at [admob.google.com](https://admob.google.com), add an **iOS** app called Palette Pal, and link it to the App Store once it's live (you can add it as "not published yet" first).
-2. Copy the **App ID** (it contains a `~`) into `ADMOB_APP_ID` in `codemagic.yaml`.
-3. Create a **Banner** ad unit and copy its ID (it contains a `/`) into `bannerId` near the bottom of `www/index.html` (search for `ADS = {`).
-4. In AdMob, go to **Privacy & messaging** and create a **European regulations (GDPR)** message, and an **IDFA explainer** message, for the app. The app shows these automatically.
-5. Never tap your own live adverts: AdMob can suspend accounts for it. Add your iPhone as a test device in AdMob under **Settings > Test devices**.
+1. Once the app is live, link the AdMob app to its App Store listing (AdMob > Apps > App settings).
+2. In AdMob, go to **Privacy & messaging** and create a **European regulations (GDPR)** message, and an **IDFA explainer** message, for the app. The app shows these automatically.
+3. Never tap your own live adverts: AdMob can suspend accounts for it. Add your iPhone as a test device in AdMob under **Settings > Test devices**.
