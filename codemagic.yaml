@@ -15,6 +15,8 @@ workflows:
         XCODE_SCHEME: App
         # The Apple ID number from App Store Connect > App Information
         APP_STORE_APPLE_ID: 6833206061
+        # Your AdMob App ID (AdMob > Apps > App settings). This is Google's TEST ID: replace it before release.
+        ADMOB_APP_ID: ca-app-pub-3940256099942544~1458002511
       node: 20
       xcode: latest
       cocoapods: default
@@ -24,6 +26,11 @@ workflows:
       - name: Create the iOS project
         script: |
           if [ ! -d ios ]; then npx cap add ios; fi
+      - name: iPhone only
+        script: |
+          PBX=ios/App/App.xcodeproj/project.pbxproj
+          perl -pi -e 's/TARGETED_DEVICE_FAMILY = [^;]*;/TARGETED_DEVICE_FAMILY = 1;/g' "$PBX"
+          grep -n "TARGETED_DEVICE_FAMILY" "$PBX"
       - name: App icon and splash screen
         script: npx capacitor-assets generate --ios
       - name: Permissions and settings in Info.plist
@@ -36,6 +43,12 @@ workflows:
           set_key NSCameraUsageDescription "Palette Pal uses the camera to show your pattern over your canvas and to read paint colours."
           set_key NSPhotoLibraryUsageDescription "Palette Pal opens photos you choose to turn them into paint-by-numbers patterns."
           set_key NSPhotoLibraryAddUsageDescription "Palette Pal saves your patterns to your photo library when you ask it to."
+          set_key NSUserTrackingUsageDescription "Your choice decides whether the adverts in Palette Pal can be more relevant to you. Palette Pal never sees your photos."
+          set_key GADApplicationIdentifier "$ADMOB_APP_ID"
+          /usr/libexec/PlistBuddy -c "Delete :SKAdNetworkItems" "$PLIST" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :SKAdNetworkItems array" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :SKAdNetworkItems:0 dict" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :SKAdNetworkItems:0:SKAdNetworkIdentifier string cstr6suwn9.skadnetwork" "$PLIST"
           /usr/libexec/PlistBuddy -c "Delete :UISupportedInterfaceOrientations" "$PLIST" 2>/dev/null || true
           /usr/libexec/PlistBuddy -c "Add :UISupportedInterfaceOrientations array" "$PLIST"
           /usr/libexec/PlistBuddy -c "Add :UISupportedInterfaceOrientations:0 string UIInterfaceOrientationPortrait" "$PLIST"
