@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Palette Pal: paint by numbers and colour mixing</title>
+<meta name="claude:search" content="Palette Pal is a phone-sized painting helper. Upload a photo to turn it into a numbered paint-by-numbers outline, overlay that outline on a live camera view to trace it onto canvas, and work out paint mixing percentages from the paints you own. It looks like a clean app with bottom tabs for Picture, Trace, Paints and Mix, using rounded paint-dab swatches.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
@@ -124,9 +125,17 @@ button.danger{color:var(--danger)}
 .paints li .pinfo{cursor:pointer}
 
 .target{display:flex;gap:16px;align-items:center}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.chips button{padding:4px;min-height:auto;border:0;background:transparent;position:relative}
-.chips button span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem}
+.plist{max-height:330px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  border:1px solid var(--line);border-radius:14px;background:var(--bg);margin-top:8px}
+.plist button{display:flex;align-items:center;gap:12px;width:100%;border:0;border-bottom:1px solid var(--line);
+  border-radius:0;background:transparent;text-align:left;padding:8px 12px;font-weight:500;min-height:56px}
+.plist button:last-child{border-bottom:0}
+.plist button[aria-selected="true"]{background:var(--surface);box-shadow:inset 4px 0 0 var(--accent)}
+.plist .num{font-size:1rem;min-width:2.2ch}
+.plist .nm{font-weight:700}
+.plist .sub{color:var(--muted);font-size:.88rem}
+.cname{margin-top:12px;font-weight:700;font-size:1.05rem}
+.cname small{display:block;font-weight:400;color:var(--muted);font-size:.9rem}
 
 .recipe{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
 .recipe .head{display:flex;align-items:center;gap:12px}
@@ -327,9 +336,12 @@ nav.tabs button[aria-selected="true"] i{background:var(--accent)}
     <div class="row" style="margin-top:14px">
       <button id="targetCamBtn">Read colour with camera</button>
     </div>
+    <div class="cname" id="targetName" aria-live="polite"></div>
+    <div class="row" hidden>
+    </div>
     <div id="fromPattern" hidden>
-      <div class="flabel" style="margin-top:14px">From your pattern</div>
-      <div class="chips" id="patternChips"></div>
+      <div class="flabel" style="margin-top:14px"><span>From your pattern</span><span class="sub" id="plistCount" style="font-weight:400;color:var(--muted)"></span></div>
+      <div class="plist" id="patternChips" role="listbox" aria-label="Colours from your pattern"></div>
     </div>
     <div class="field">
       <span class="flabel">Most paints in one mix</span>
@@ -430,6 +442,67 @@ function de2000(p,q){
   const Sl=1+0.015*Math.pow(Lbp-50,2)/Math.sqrt(20+Math.pow(Lbp-50,2)), Sc=1+0.045*Cbp, Sh=1+0.015*Cbp*T;
   const Rt=-Math.sin(rad(2*dTh))*Rc;
   return Math.sqrt(Math.pow(dLp/Sl,2)+Math.pow(dCp/Sc,2)+Math.pow(dHp/Sh,2)+Rt*(dCp/Sc)*(dHp/Sh));
+}
+
+
+/* ---------- colour names ---------- */
+const NAMED = ('AliceBlue F0F8FF,AntiqueWhite FAEBD7,Aquamarine 7FFFD4,Azure F0FFFF,Beige F5F5DC,Bisque FFE4C4,Black 000000,'+
+'BlanchedAlmond FFEBCD,Blue 0000FF,BlueViolet 8A2BE2,Brown A52A2A,BurlyWood DEB887,CadetBlue 5F9EA0,Chartreuse 7FFF00,'+
+'Chocolate D2691E,Coral FF7F50,CornflowerBlue 6495ED,Cornsilk FFF8DC,Crimson DC143C,Cyan 00FFFF,DarkBlue 00008B,DarkCyan 008B8B,'+
+'DarkGoldenrod B8860B,DarkGray A9A9A9,DarkGreen 006400,DarkKhaki BDB76B,DarkMagenta 8B008B,DarkOliveGreen 556B2F,DarkOrange FF8C00,'+
+'DarkOrchid 9932CC,DarkRed 8B0000,DarkSalmon E9967A,DarkSeaGreen 8FBC8F,DarkSlateBlue 483D8B,DarkSlateGray 2F4F4F,'+
+'DarkTurquoise 00CED1,DarkViolet 9400D3,DeepPink FF1493,DeepSkyBlue 00BFFF,DimGray 696969,DodgerBlue 1E90FF,FireBrick B22222,'+
+'FloralWhite FFFAF0,ForestGreen 228B22,Gainsboro DCDCDC,GhostWhite F8F8FF,Gold FFD700,Goldenrod DAA520,Gray 808080,Green 008000,'+
+'GreenYellow ADFF2F,Honeydew F0FFF0,HotPink FF69B4,IndianRed CD5C5C,Indigo 4B0082,Ivory FFFFF0,Khaki F0E68C,Lavender E6E6FA,'+
+'LavenderBlush FFF0F5,LawnGreen 7CFC00,LemonChiffon FFFACD,LightBlue ADD8E6,LightCoral F08080,LightCyan E0FFFF,'+
+'LightGoldenrodYellow FAFAD2,LightGray D3D3D3,LightGreen 90EE90,LightPink FFB6C1,LightSalmon FFA07A,LightSeaGreen 20B2AA,'+
+'LightSkyBlue 87CEFA,LightSlateGray 778899,LightSteelBlue B0C4DE,LightYellow FFFFE0,Lime 00FF00,LimeGreen 32CD32,Linen FAF0E6,'+
+'Magenta FF00FF,Maroon 800000,MediumAquamarine 66CDAA,MediumBlue 0000CD,MediumOrchid BA55D3,MediumPurple 9370DB,'+
+'MediumSeaGreen 3CB371,MediumSlateBlue 7B68EE,MediumSpringGreen 00FA9A,MediumTurquoise 48D1CC,MediumVioletRed C71585,'+
+'MidnightBlue 191970,MintCream F5FFFA,MistyRose FFE4E1,Moccasin FFE4B5,NavajoWhite FFDEAD,Navy 000080,OldLace FDF5E6,Olive 808000,'+
+'OliveDrab 6B8E23,Orange FFA500,OrangeRed FF4500,Orchid DA70D6,PaleGoldenrod EEE8AA,PaleGreen 98FB98,PaleTurquoise AFEEEE,'+
+'PaleVioletRed DB7093,PapayaWhip FFEFD5,PeachPuff FFDAB9,Peru CD853F,Pink FFC0CB,Plum DDA0DD,PowderBlue B0E0E6,Purple 800080,'+
+'RebeccaPurple 663399,Red FF0000,RosyBrown BC8F8F,RoyalBlue 4169E1,SaddleBrown 8B4513,Salmon FA8072,SandyBrown F4A460,'+
+'SeaGreen 2E8B57,Seashell FFF5EE,Sienna A0522D,Silver C0C0C0,SkyBlue 87CEEB,SlateBlue 6A5ACD,SlateGray 708090,Snow FFFAFA,'+
+'SpringGreen 00FF7F,SteelBlue 4682B4,Tan D2B48C,Teal 008080,Thistle D8BFD8,Tomato FF6347,Turquoise 40E0D0,Violet EE82EE,'+
+'Wheat F5DEB3,White FFFFFF,WhiteSmoke F5F5F5,Yellow FFFF00,YellowGreen 9ACD32,'+
+'Charcoal 36454F,Sage 9CAF88,Mustard E1AD01,Terracotta E2725B,Burgundy 800020,Mauve E0B0FF,Taupe 483C32,Ochre CC7722,Rust B7410E,'+
+'Sand C2B280,Cream FFFDD0,Peach FFE5B4,Lilac C8A2C8,MintGreen 98FF98,BottleGreen 006A4E,BritishRacingGreen 004225,Denim 1560BD,'+
+'CobaltBlue 0047AB,PrussianBlue 003153,Ultramarine 120A8F,Cerulean 007BA7,Emerald 50C878,Jade 00A86B,Amber FFBF00,Apricot FBCEB1,'+
+'Blush DE5D83,Raspberry E30B5C,Aubergine 3D0734,Mahogany C04000,Chestnut 954535,Coffee 6F4E37,Gunmetal 2A3439')
+  .split(',').map(e => { const [n,h] = e.split(' ');
+    const name = n.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/Gray/g,'Grey');
+    return { name, hex:'#'+h, lab: hexToLab('#'+h) }; });
+function describeColour(lab){
+  const [L,a,b] = lab, C = Math.hypot(a,b), h = hueDeg(b,a);
+  if(C < 7){
+    if(L > 93) return 'White'; if(L < 12) return 'Black';
+    return (L<30?'Dark grey':L<55?'Grey':L<78?'Light grey':'Pale grey');
+  }
+  let hue;
+  if(h < 45 || h >= 350) hue = (L>70 && C<55) ? 'pink' : 'red';
+  else if(h < 72) hue = L<55 ? 'brown' : 'orange';
+  else if(h < 105) hue = L<55 ? (h>88?'olive':'brown') : 'yellow';
+  else if(h < 170) hue = 'green';
+  else if(h < 225) hue = 'teal';
+  else if(h < 300) hue = 'blue';
+  else hue = (h >= 330 && L > 60) ? 'pink' : 'purple';
+  if(h >= 45 && h < 105 && L > 62 && C < 32) return L > 82 ? 'Cream' : 'Beige';
+  const light = L<25?'very dark ':L<42?'dark ':L<62?'':L<80?'light ':'pale ';
+  const tone = C<20 ? 'greyish ' : C>65 ? 'bright ' : '';
+  const t = light + tone + hue;
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+const nameCache = new Map();
+function colourName(hex){
+  if(nameCache.has(hex)) return nameCache.get(hex);
+  const lab = hexToLab(hex); let best = null, bd = Infinity;
+  for(const n of NAMED){ const d = de2000(lab, n.lab); if(d < bd){ bd = d; best = n; } }
+  const desc = describeColour(lab);
+  const r = bd < 4 ? { title: best.name, detail: desc }
+          : bd < 10 ? { title: 'Near ' + best.name, detail: desc }
+          : { title: desc, detail: 'No close named colour' };
+  nameCache.set(hex, r); return r;
 }
 
 /* ---------- paint mixing model (Kubelka–Munk, per channel) ---------- */
@@ -960,7 +1033,7 @@ function renderPalette(){
   list.innerHTML = pattern.palette.map(p => {
     const key = p.hex+'|'+maxPaints(), cached = recipeCache.get(key);
     return `<li><span class="num">${p.num}</span><span class="dab" style="background:${p.hex}"></span>
-      <div class="pinfo"><div class="hex">${p.hex}</div><div class="sub">${Math.max(1,Math.round(p.share*100))}% of the picture</div>
+      <div class="pinfo"><div class="hex">${esc(colourName(p.hex).title)}</div><div class="sub">${p.hex}, ${Math.max(1,Math.round(p.share*100))}% of the picture</div>
       ${cached ? `<div class="rec">${recipeLine(cached[0])}</div>` : ''}</div>
       ${paints.length ? `<button data-mix="${p.hex}">Mix</button>` : ''}</li>`;
   }).join('');
@@ -979,9 +1052,22 @@ function renderChips(){
   const box=$('#patternChips');
   $('#fromPattern').hidden = !pattern;
   if(!pattern) return;
-  box.innerHTML = pattern.palette.map(p => `<button aria-label="Colour ${p.num}, ${p.hex}" data-hex="${p.hex}">
-    <span class="dab sm" style="background:${p.hex}"></span><span style="color:${lum(p.rgb)>0.25?'#1b1f24':'#fff'}">${p.num}</span></button>`).join('');
+  $('#plistCount').textContent = `${pattern.palette.length} colours`;
+  box.innerHTML = pattern.palette.map(p => { const n = colourName(p.hex);
+    return `<button type="button" role="option" aria-selected="false" data-hex="${p.hex}">
+    <span class="num">${p.num}</span><span class="dab" style="background:${p.hex}"></span>
+    <span style="flex:1;min-width:0"><span class="nm">${esc(n.title)}</span><br>
+    <span class="sub">${p.hex}, ${Math.max(1,Math.round(p.share*100))}% of the picture</span></span></button>`; }).join('');
   box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => target.set(b.dataset.hex)));
+  markSelected();
+}
+function markSelected(){
+  const hex = typeof target !== 'undefined' ? target.get() : '';
+  document.querySelectorAll('#patternChips button').forEach(b => b.setAttribute('aria-selected', b.dataset.hex === hex));
+}
+function showTargetName(hex){
+  const n = colourName(hex);
+  $('#targetName').innerHTML = `${esc(n.title)}<small>${esc(n.detail)}</small>`;
 }
 
 /* ---------- camera ---------- */
@@ -1258,7 +1344,7 @@ function renderPaints(){
 
 /* ---------- mix UI ---------- */
 let mixTimer=null;
-const target = colourFields($('#targetColour'), () => { clearTimeout(mixTimer); mixTimer=setTimeout(updateMix, 150); });
+const target = colourFields($('#targetColour'), hex => { showTargetName(hex); markSelected(); clearTimeout(mixTimer); mixTimer=setTimeout(updateMix, 150); });
 segment($('#maxSeg'), () => { renderPalette(); updateMix(); });
 $('#targetCamBtn').addEventListener('click', () => openSampler('Read the colour you want', hex => target.set(hex)));
 function updateMix(){
