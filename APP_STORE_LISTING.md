@@ -69,17 +69,17 @@ Turn any photo into your own paint-by-numbers, trace it onto canvas with your ca
 Palette Pal turns your favourite photos into paintings you can actually paint.
 
 MAKE A PATTERN
-Choose a photo and Palette Pal turns it into a numbered paint-by-numbers outline. Pick from 4 to 40 colours, choose bold shapes or extra fine detail, and decide whether edges are sharp or soft. Pinch to zoom into the pattern, switch between the outline, coloured and original views, and save the outline to your photos.
+Choose a photo and Palette Pal turns it into a numbered paint-by-numbers outline. Pick from 4 to 40 colours, choose bold shapes or extra fine detail, and decide whether edges are sharp or soft. Pinch to zoom into the pattern and switch between the outline, coloured and original views. Save the outline to your photos or print it straight from your iPhone, ready to transfer or paint over.
 
 TRACE IT ONTO YOUR CANVAS
-Prop your iPhone above your canvas and Palette Pal lays the pattern over the live camera view. Drag, pinch and twist it into place, fade it in and out, and lock it. Once it's locked, zoom in to see the lines clearly on your canvas as you paint.
+No projector needed. Put your iPhone in a phone holder or stand above your canvas and it works like a modern camera lucida: Palette Pal lays the pattern over the live camera view, so you can see exactly where each line goes. Drag, pinch and twist it into place, fade it in and out, and lock it. Once it's locked, zoom in to see the lines clearly on your canvas as you paint.
 
 MIX EVERY COLOUR
 Tell Palette Pal which paints you own and it works out the percentages to mix any colour, using a paint mixing model that behaves like real pigment rather than screen colour. Mix with up to 5 paints, see the result side by side with the colour you want, and get the recipe in parts too.
 
-- Pick colours straight from your pattern, each with its number and name
-- Type a HEX or RGB colour, or use the colour picker
-- Point your camera at a colour to read it, with a white balance step for truer readings
+• Pick colours straight from your pattern, each with its number and name
+• Type a HEX or RGB colour, or use the colour picker
+• Point your camera at a colour to read it, with a white balance step for truer readings
 
 YOUR PAINTS
 Add paints by HEX, RGB or camera, or choose them from popular ranges including Winsor & Newton, Daler-Rowney, Liquitex, Golden, Royal Talens, Reeves and Crawford & Black.
@@ -94,7 +94,7 @@ Paint range colours are close on-screen matches, not official manufacturer value
 
 **Keywords (100)**
 
-colour mixing,color mixer,acrylic,oil,canvas,trace,tracing,art,hobby,hex,rgb,outline,sketch,brush
+colour,color,mixer,mixing,acrylic,oil,canvas,tracing,projector,art,hobby,drawing,sketch,outline,hex
 
 **Copyright**
 
