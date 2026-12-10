@@ -1,6 +1,8 @@
-# Palette Pal support
+# Canvas Kit support
 
-Palette Pal turns a photo into a paint-by-numbers pattern, helps you trace it onto your canvas with your iPhone's camera, and works out how to mix each colour from the paints you own.
+Canvas Kit was called Palette Pal before version 1.0.1.
+
+Canvas Kit turns a photo into a paint-by-numbers pattern, helps you trace it onto your canvas with your iPhone's camera, and works out how to mix each colour from the paints you own.
 
 ## Getting started
 
@@ -21,7 +23,7 @@ Tap **Remove ads** at the top of the app for a one-off payment that removes the 
 
 ## The camera won't start
 
-Open the Settings app, scroll to Palette Pal and turn on Camera.
+Open the Settings app, scroll to Canvas Kit and turn on Camera.
 
 ## Contact
 

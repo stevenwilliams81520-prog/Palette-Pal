@@ -1,4 +1,4 @@
-# Palette Pal
+# Canvas Kit
 
 Paint by numbers from a photo, a camera overlay for tracing onto canvas, and a paint colour mixer.
 

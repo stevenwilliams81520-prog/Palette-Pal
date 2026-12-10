@@ -1,4 +1,4 @@
-# Palette Pal: App Store listing
+# Canvas Kit: App Store listing
 
 Everything to copy into App Store Connect. Character limits are in brackets.
 
@@ -6,14 +6,14 @@ Everything to copy into App Store Connect. Character limits are in brackets.
 
 | Field | Enter |
 |---|---|
-| Name (30) | Palette Pal: Paint by Numbers |
+| Name (30) | Canvas Kit: Paint by Numbers |
 | Subtitle (30) | Trace it, mix it, paint it |
 | Primary category | Graphics & Design |
 | Secondary category | Entertainment |
 | Content rights | No, it does not contain, show or access third-party content |
 | Age rating | Answer **Yes** to any question about advertising, and **None** or **No** to everything else |
 
-If the name is taken, try `Palette Pal - Paint by Numbers` or `Palette Pal: Paint & Mix`.
+Renamed from "Canvas Kit: Paint by Numbers" in version 1.0.1, as another colour mixing app already uses the Canvas Kit name.
 
 ## Pricing
 
@@ -30,7 +30,7 @@ Create this under **Monetization > In-App Purchases**, then add it to version 1.
 | Product ID | `com.stevenwilliams.palettepal.removeads` (must match exactly) |
 | Price | £1.99 (UK), and let Apple set the other countries |
 | Display name | Remove ads |
-| Description | Remove all adverts from Palette Pal, for good. |
+| Description | Remove all adverts from Canvas Kit, for good. |
 | Review screenshot | `store/iap-review-screenshot.png` |
 | Review notes | Tap "Remove ads" at the top of the Picture tab. "Restore purchase" is in the same panel. |
 
@@ -66,16 +66,16 @@ Turn any photo into your own paint-by-numbers, trace it onto canvas with your ca
 
 **Description (4000)**
 
-Palette Pal turns your favourite photos into paintings you can actually paint.
+Canvas Kit turns your favourite photos into paintings you can actually paint.
 
 MAKE A PATTERN
-Choose a photo and Palette Pal turns it into a numbered paint-by-numbers outline. Pick from 4 to 40 colours, choose bold shapes or extra fine detail, and decide whether edges are sharp or soft. Pinch to zoom into the pattern and switch between the outline, coloured and original views. Save the outline to your photos or print it straight from your iPhone, ready to transfer or paint over.
+Choose a photo and Canvas Kit turns it into a numbered paint-by-numbers outline. Pick from 4 to 40 colours, choose bold shapes or extra fine detail, and decide whether edges are sharp or soft. Pinch to zoom into the pattern and switch between the outline, coloured and original views. Save the outline to your photos or print it straight from your iPhone, ready to transfer or paint over.
 
 TRACE IT ONTO YOUR CANVAS
-No projector needed. Put your iPhone in a phone holder or stand above your canvas and it works like a modern camera lucida: Palette Pal lays the pattern over the live camera view, so you can see exactly where each line goes. Drag, pinch and twist it into place, fade it in and out, and lock it. Once it's locked, zoom in to see the lines clearly on your canvas as you paint.
+No projector needed. Put your iPhone in a phone holder or stand above your canvas and it works like a modern camera lucida: Canvas Kit lays the pattern over the live camera view, so you can see exactly where each line goes. Drag, pinch and twist it into place, fade it in and out, and lock it. Once it's locked, zoom in to see the lines clearly on your canvas as you paint.
 
 MIX EVERY COLOUR
-Tell Palette Pal which paints you own and it works out the percentages to mix any colour, using a paint mixing model that behaves like real pigment rather than screen colour. Mix with up to 5 paints, see the result side by side with the colour you want, and get the recipe in parts too.
+Tell Canvas Kit which paints you own and it works out the percentages to mix any colour, using a paint mixing model that behaves like real pigment rather than screen colour. Mix with up to 5 paints, see the result side by side with the colour you want, and get the recipe in parts too.
 
 • Pick colours straight from your pattern, each with its number and name
 • Type a HEX or RGB colour, or use the colour picker
@@ -88,13 +88,13 @@ YOUR PHOTOS STAY YOURS
 No account needed, and your photos never leave your iPhone.
 
 FREE, WITH ADS
-Palette Pal is free with adverts. A one-off "Remove ads" purchase turns them off for good.
+Canvas Kit is free with adverts. A one-off "Remove ads" purchase turns them off for good.
 
-Paint range colours are close on-screen matches, not official manufacturer values. Palette Pal is not affiliated with any paint brand.
+Paint range colours are close on-screen matches, not official manufacturer values. Canvas Kit is not affiliated with any paint brand.
 
 **Keywords (100)**
 
-colour,color,mixer,mixing,acrylic,oil,canvas,tracing,projector,art,hobby,drawing,sketch,outline,hex
+colour,color,mixer,mixing,acrylic,oil,palette,tracing,projector,art,hobby,drawing,sketch,outline,hex
 
 **Copyright**
 

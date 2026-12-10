@@ -1,6 +1,6 @@
 {
   "appId": "com.stevenwilliams.palettepal",
-  "appName": "Palette Pal",
+  "appName": "Canvas Kit",
   "webDir": "www",
   "ios": {
     "contentInset": "never",
