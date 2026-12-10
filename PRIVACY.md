@@ -1,6 +1,6 @@
 # Canvas Kit privacy policy
 
-Last updated: 8 December 2026
+Last updated: 10 December 2026
 
 Canvas Kit is made by Steven Williams. This policy explains what the app does with your information.
 
@@ -31,7 +31,7 @@ The free version of Canvas Kit shows adverts provided by Google AdMob. To show a
 
 Canvas Kit never shares your photos, camera picture or paints with Google or anyone else.
 
-If you are in the UK or the European Economic Area, Canvas Kit asks for your consent before showing personalised adverts. iOS also asks whether you allow apps to track you. If you choose not to allow tracking, you will still see adverts, but they will not be personalised using your advertising identifier. You can change these choices at any time in the Settings app under Privacy & Security, then Tracking.
+If you are in the UK or the European Economic Area, Canvas Kit asks for your consent before showing personalised adverts. iOS also asks whether you allow apps to track you. If you choose not to allow tracking, you will still see adverts, but they will not be personalised using your advertising identifier. In the UK and EEA, you can change your advertising consent at any time with **Privacy settings** at the bottom of the Picture tab. You can change the tracking choice at any time in the Settings app under Privacy & Security, then Tracking.
 
 How Google uses this information is explained in [Google's privacy policy](https://policies.google.com/privacy) and [how Google uses information from apps that use its services](https://policies.google.com/technologies/partner-sites).
 
