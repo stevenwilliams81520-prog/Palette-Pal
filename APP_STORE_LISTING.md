@@ -123,3 +123,9 @@ The app's own AdMob IDs are already in the code (App ID in `codemagic.yaml`, ban
 1. Once the app is live, link the AdMob app to its App Store listing (AdMob > Apps > App settings).
 2. In AdMob, go to **Privacy & messaging** and create a **European regulations (GDPR)** message, and an **IDFA explainer** message, for the app. The app shows these automatically.
 3. Never tap your own live adverts: AdMob can suspend accounts for it. Add your iPhone as a test device in AdMob under **Settings > Test devices**.
+
+## Consent and tracking (Review Notes, from 1.0.1)
+
+Add this to App Review Information > Notes:
+
+Consent and tracking: the app never requests tracking itself. Google's User Messaging Platform shows the messages in this order. In the UK, EEA and Switzerland, the GDPR consent message appears first; Apple's App Tracking Transparency prompt is shown only if the user consents, and never after the user declines. Outside those regions, a short explainer is shown, then the App Tracking Transparency prompt. The consent message is shown automatically once per install; users can change their choice at any time with "Privacy settings" at the bottom of the Picture tab. To see the UK/EEA flow, review from a UK or EU region.

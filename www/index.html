@@ -246,6 +246,7 @@ nav.tabs button[aria-selected="true"] i{background:var(--accent)}
     <button id="allMixBtn">Work out every mix</button>
     <ol class="palette" id="paletteList"></ol>
   </div>
+  <p style="margin-top:28px"><button type="button" class="ghost" id="privacyBtn" hidden>Privacy settings</button></p>
 </section>
 
 <!-- TRACE -->
@@ -1445,13 +1446,25 @@ async function startAds(){
   try{
     await AdMob.initialize({});
     AdMob.addListener('bannerAdSizeChanged', info => { if(info && info.height) bannerHeight = info.height; setAdH(bannerWanted() ? (info && info.height) || 0 : 0); });
+    // Google's consent form (UMP) handles both messages in the right order: the UK/EU consent
+    // message first, then Apple's tracking prompt ONLY if the user agreed. The app never asks
+    // for tracking itself. It is shown automatically once per install, so a "no" is never
+    // followed by the tracking prompt on a later launch; "Privacy settings" lets people change it.
     const consent = await AdMob.requestConsentInfo();
-    if(consent.isConsentFormAvailable && consent.status === 'REQUIRED') await AdMob.showConsentForm();
-    const tr = await AdMob.trackingAuthorizationStatus();
-    if(tr.status === 'notDetermined') await AdMob.requestTrackingAuthorization();
+    if(consent.isConsentFormAvailable && consent.status === 'REQUIRED' && !load('pp.consentAsked', false)){
+      await AdMob.showConsentForm();
+      save('pp.consentAsked', true);
+    }
+    const info = await AdMob.requestConsentInfo();
+    $('#privacyBtn').hidden = info.privacyOptionsRequirementStatus !== 'REQUIRED';
     adsReady = true; syncBanner();
   }catch(e){ console.warn('Ads', e); }
 }
+$('#privacyBtn').addEventListener('click', async () => {
+  bannerAway('privacy', true);
+  try{ await AdMob.showPrivacyOptionsForm(); }catch(e){ console.warn('Privacy options', e); }
+  bannerAway('privacy', false);
+});
 function setAdFree(v){
   adFree = !!v; save('pp.adFree', adFree);
   $('#removeAdsBtn').hidden = !isNative || adFree;
